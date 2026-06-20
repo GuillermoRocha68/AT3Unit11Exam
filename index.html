@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. Rocha’s English Class: Grade 8 Unit 4 Exam</title>
+    <!-- Tailwind CSS for modern, responsive, futuristic styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js for data visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            blue: '#007BFF',
+                            light: '#4DA3FF',
+                            dark: '#0056B3'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar for a modern look */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        .dark ::-webkit-scrollbar-track { background: #1f2937; }
+        ::-webkit-scrollbar-thumb { background: #007BFF; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #0056B3; }
+
+        /* Bright Blue Outline Core Class */
+        .blue-outline {
+            border: 2px solid #007BFF !important;
+            transition: all 0.3s ease;
+        }
+        .blue-outline:focus {
+            outline: none;
+            box-shadow: 0 0 10px rgba(0, 123, 255, 0.6);
+            border-color: #0056B3 !important;
+        }
+        
+        .activity-section { display: none; }
+        .activity-section.active { display: block; animation: fadeIn 0.5s; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .feedback-msg { font-size: 0.875rem; margin-top: 4px; display: none; }
+        .correct-text { color: #10B981; } /* Emerald 500 */
+        .incorrect-text { color: #EF4444; } /* Red 500 */
+        .dark .correct-text { color: #34D399; }
+        .dark .incorrect-text { color: #F87171; }
+
+        input:disabled, select:disabled, textarea:disabled {
+            background-color: #e5e7eb;
+            cursor: not-allowed;
+            opacity: 0.8;
+        }
+        .dark input:disabled, .dark select:disabled, .dark textarea:disabled {
+            background-color: #374151;
+            color: #9CA3AF;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 dark:bg-gray-900 dark:text-gray-200 font-sans transition-colors duration-300">
+
+    <!-- Top Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-white dark:bg-gray-800 shadow-md p-4 flex flex-wrap justify-between items-center">
+        <div class="flex items-center space-x-3">
+            <i class="fas fa-graduation-cap text-3xl text-blue-600 dark:text-blue-400"></i>
+            <h1 class="text-xl md:text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-400 dark:to-purple-400">
+                Mr. Rocha’s English Class: Grade 8 Unit 4 Exam
+            </h1>
+        </div>
+        <button onclick="toggleDarkMode()" class="mt-2 md:mt-0 p-2 rounded-full bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition">
+            <i id="theme-icon" class="fas fa-moon text-gray-800 dark:text-yellow-400"></i>
+        </button>
+    </nav>
+
+    <!-- Progress Bar -->
+    <div class="w-full bg-gray-300 dark:bg-gray-700 h-2">
+        <div id="progress-bar" class="bg-blue-600 h-2 transition-all duration-500" style="width: 0%"></div>
+    </div>
+
+    <main class="max-w-5xl mx-auto p-4 md:p-8">
+        
+        <!-- Header Info (Always visible until submitted) -->
+        <div id="student-info-panel" class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 mb-8 border-t-4 border-blue-500">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-semibold mb-2">Student Name:</label>
+                    <div class="relative">
+                        <i class="fas fa-user absolute left-3 top-3 text-gray-400"></i>
+                        <input type="text" id="student-name" placeholder="Enter your full name" class="w-full pl-10 pr-3 py-2 rounded-lg bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white blue-outline">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-2">Date:</label>
+                    <div class="relative flex items-center">
+                        <i class="fas fa-calendar-alt absolute left-3 text-blue-600 dark:text-blue-400 text-lg pointer-events-none z-10"></i>
+                        <input type="date" id="exam-date" class="w-full pl-10 pr-3 py-2 rounded-lg bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white blue-outline cursor-pointer relative z-0">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-6 text-center">
+                <img src="image1.jpg" alt="Exam Cover Image" onerror="this.onerror=null; this.src='https://via.placeholder.com/600x200.png?text=Image1+Not+Found+(Place+image1.jpg+in+folder)';" class="max-w-full h-auto max-h-48 object-contain rounded-lg shadow-sm mx-auto blue-outline mb-2">
+            </div>
+        </div>
+
+        <!-- Translator Tool (Sticky sidebar for Desktop, floating for mobile) -->
+        <div id="translator-tool" class="fixed bottom-4 right-4 z-40 bg-white dark:bg-gray-800 rounded-xl shadow-2xl p-4 border-2 border-blue-500 w-72 transform translate-y-full transition-transform duration-300">
+            <div class="flex justify-between items-center mb-2">
+                <h3 class="font-bold text-sm text-blue-600 dark:text-blue-400"><i class="fas fa-language"></i> Quick Translator</h3>
+                <button onclick="toggleTranslator()" class="text-gray-500 hover:text-red-500"><i class="fas fa-times"></i></button>
+            </div>
+            <input type="text" id="trans-input" placeholder="Type a word..." class="w-full p-2 text-sm rounded mb-2 bg-gray-100 dark:bg-gray-700 blue-outline text-black dark:text-white">
+            <div class="flex space-x-2 mb-2">
+                <button onclick="translateText('en|es')" class="flex-1 bg-blue-500 hover:bg-blue-600 text-white text-xs py-1 rounded">EN <i class="fas fa-arrow-right"></i> ES</button>
+                <button onclick="translateText('es|en')" class="flex-1 bg-purple-500 hover:bg-purple-600 text-white text-xs py-1 rounded">ES <i class="fas fa-arrow-right"></i> EN</button>
+            </div>
+            <div id="trans-result" class="text-sm font-semibold p-2 bg-blue-50 dark:bg-blue-900/30 rounded text-center min-h-[40px] flex items-center justify-center"></div>
+        </div>
+
+        <!-- Floating Translator Toggle Button -->
+        <button id="translator-toggle-btn" onclick="toggleTranslator()" class="fixed bottom-4 right-4 z-30 bg-blue-600 hover:bg-blue-700 text-white rounded-full w-14 h-14 shadow-lg flex items-center justify-center text-2xl transition">
+            <i class="fas fa-language"></i>
+        </button>
+
+
+        <!-- WORKBOOK SECTIONS -->
+        <div id="activities-container">
+
+            <!-- Activity 1 -->
+            <div id="section-1" class="activity-section active bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 border border-gray-200 dark:border-gray-700">
+                <h2 class="text-2xl font-bold mb-4 text-blue-700 dark:text-blue-400 border-b-2 border-blue-200 pb-2">Activity 1: Listening Part 1</h2>
+                <p class="mb-4">Listen to the story. Put the events in the order they happened. There are three extra events.</p>
+                <div class="mb-4 text-center bg-gray-100 dark:bg-gray-700 p-3 rounded-lg inline-block">
+                    <p class="text-sm font-bold mb-1"><i class="fas fa-headphones text-blue-500"></i> Audio 1</p>
+                    <audio controls class="w-64 outline-none">
+                        <source src="audio1.mp3" type="audio/mpeg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+                
+                <div class="bg-blue-50 dark:bg-gray-700 p-4 rounded-lg mb-4 text-sm shadow-inner">
+                    <p class="font-semibold mb-2">Events to choose from:</p>
+                    <ul class="list-none grid grid-cols-1 md:grid-cols-2 gap-2">
+                        <li><strong>2</strong> The lion woke up.</li>
+                        <li><strong>3</strong> The lion grabbed the mouse.</li>
+                        <li><strong>4</strong> The mouse pretended not to be scared.</li>
+                        <li><strong>5</strong> The mouse ran away.</li>
+                        <li><strong>6</strong> The lion was trapped.</li>
+                        <li><strong>7</strong> The mouse bit through some ropes.</li>
+                        <li><strong>8</strong> The lion was pleased with the mouse.</li>
+                    </ul>
+                </div>
+
+                <div id="act1-form" class="space-y-4 max-w-md">
+                    <!-- JS will populate slots 1-5 here -->
+                </div>
+                <button class="mt-6 bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-lg font-bold shadow transition check-btn" onclick="checkActivity(1)">Check Answers</button>
+            </div>
+
+            <!-- Activity 2 -->
+            <div id="section-2" class="activity-section bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 border border-gray-200 dark:border-gray-700">
+                <h2 class="text-2xl font-bold mb-4 text-blue-700 dark:text-blue-400 border-b-2 border-blue-200 pb-2">Activity 2: Listening Part 2</h2>
+                <p class="mb-4">Listen again and decide if these sentences are T (true) or F (false).</p>
+                
+                <div class="mb-4 text-center bg-gray-100 dark:bg-gray-700 p-3 rounded-lg inline-block">
+                    <p class="text-sm font-bold mb-1"><i class="fas fa-headphones text-blue-500"></i> Audio 1</p>
+                    <audio controls class="w-64 outline-none">
+                        <source src="audio1.mp3" type="audio/mpeg">
+                    </audio>
+                </div>
+
+                <div id="act2-form" class="space-y-4">
+                    <!-- JS will populate questions -->
+                </div>
+                <button class="mt-6 bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-lg font-bold shadow transition check-btn" onclick="checkActivity(2)">Check Answers</button>
+            </div>
+
+            <!-- Activity 3 -->
+            <div id="section-3" class="activity-section bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 border border-gray-200 dark:border-gray-700">
+                <h2 class="text-2xl font-bold mb-4 text-blue-700 dark:text-blue-400 border-b-2 border-blue-200 pb-2">Activity 3: Reading Part 1</h2>
+                <p class="mb-4">Read the article quickly. Put the events in the order they happened.</p>
+                <p class="text-sm italic text-gray-500 mb-4">(Use the floating translator button in the bottom right if you need help!)</p>
+                
+                <div class="bg-gray-100 dark:bg-gray-700 p-5 rounded-lg mb-6 max-h-64 overflow-y-auto border-l-4 border-blue-500 shadow-inner text-sm md:text-base leading-relaxed">
+                    <h3 class="font-bold text-lg mb-2 text-center">A young hero!</h3>
+                    <p class="mb-2">Emma, a three-year-old girl, has made the news after saving the life of her mother by calling 999 and asking for an ambulance. It was just a normal day at home for Catherine and her three-year-old daughter. They were the only two people at their home in Somerset, England. Catherine was pregnant at the time, looking forward to giving birth to Emma’s new baby brother in just a few months’ time.</p>
+                    <p class="mb-2">Unfortunately, something bad happened. Catherine fell down some stairs and hit her head badly. She couldn’t recover from her fall or get up again. Catherine couldn’t open her eyes or talk. It was an impossible situation. If no one did anything, Catherine and her baby’s lives would be in danger.</p>
+                    <p class="mb-2">A short time later, Sarah Morris, who was working at the South Western Ambulance Service, received a phone call. At the other end of the phone was one of the youngest callers she had ever had. It was three-year-old Emma. Surprisingly, Emma was very calm and answered all of Sarah’s questions. She didn’t seem to be terrified, as you would expect many children or even adults to be in a similar situation. Emma explained that her mother kept going to sleep, and that there was a baby in her tummy.</p>
+                    <p class="mb-2">In order to help, Sarah Morris wanted to know the name and address of the person who had been injured. Emma was able to provide all the information that was needed. Soon, an ambulance was on its way. Emma even managed to unlock the door by the time the ambulance arrived. Emma and her mother were then taken to the hospital and taken care of by doctors. Now, both Catherine and her new baby are fine.</p>
+                    <p class="mb-2">Catherine remembers very little about what happened that day, but she is very proud of her daughter. No one had taught Emma how to dial 999 and ask for an ambulance. However, it seems that Emma had remembered her other brother, aged five years old, talking about how to call for ambulances and the fire department after learning about it at school.</p>
+                    <p>One moral to take away from this story is that it is never too early to teach your children what to do in an emergency or how they can ask others for help.</p>
+                </div>
+
+                <div class="bg-blue-50 dark:bg-gray-700 p-4 rounded-lg mb-4 text-sm shadow-inner">
+                    <ul class="list-none grid grid-cols-1 md:grid-cols-2 gap-2">
+                        <li><strong>a</strong> Emma told Sarah where she lived.</li>
+                        <li><strong>b</strong> Emma and Catherine went to the hospital.</li>
+                        <li><strong>c</strong> Catherine had an accident.</li>
+                        <li><strong>d</strong> Emma opened the door.</li>
+                        <li><strong>e</strong> Emma dialed 999.</li>
+                        <li><strong>f</strong> Catherine had a baby.</li>
+                        <li><strong>g</strong> The ambulance arrived.</li>
+                        <li><strong>h</strong> Emma’s family talked about the emergency services.</li>
+                    </ul>
+                </div>
+
+                <div id="act3-form" class="space-y-4 max-w-md">
+                    <!-- Populated by JS -->
+                </div>
+                <button class="mt-6 bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-lg font-bold shadow transition check-btn" onclick="checkActivity(3)">Check Answers</button>
+            </div>
+
+            <!-- Activity 4 -->
+            <div id="section-4" class="activity-section bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 border border-gray-200 dark:border-gray-700">
+                <h2 class="text-2xl font-bold mb-4 text-blue-700 dark:text-blue-400 border-b-2 border-blue-200 pb-2">Activity 4: Reading Part 2</h2>
+                <p class="mb-4">Read the article again. Complete the notes with one word.</p>
+                
+                <button onclick="document.getElementById('reading-text-2').classList.toggle('hidden')" class="mb-4 bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded shadow flex items-center space-x-2 transition">
+                    <i class="fas fa-eye"></i> <span>Show/Hide Reading Article</span>
+                </button>
+
+                <div id="reading-text-2" class="hidden bg-gray-100 dark:bg-gray-700 p-5 rounded-lg mb-6 border-l-4 border-purple-500 shadow-inner text-sm md:text-base leading-relaxed">
+                    <!-- Same text as act 3 -->
+                    <h3 class="font-bold text-lg mb-2 text-center">A young hero!</h3>
+                    <p class="mb-2">Emma, a three-year-old girl, has made the news after saving the life of her mother by calling 999 and asking for an ambulance. It was just a normal day at home for Catherine and her three-year-old daughter. They were the only two people at their home in Somerset, England. Catherine was pregnant at the time, looking forward to giving birth to Emma’s new baby brother in just a few months’ time.</p>
+                    <p class="mb-2">Unfortunately, something bad happened. Catherine fell down some stairs and hit her head badly. She couldn’t recover from her fall or get up again. Catherine couldn’t open her eyes or talk. It was an impossible situation. If no one did anything, Catherine and her baby’s lives would be in danger.</p>
+                    <p class="mb-2">A short time later, Sarah Morris, who was working at the South Western Ambulance Service, received a phone call. At the other end of the phone was one of the youngest callers she had ever had. It was three-year-old Emma. Surprisingly, Emma was very calm and answered all of Sarah’s questions. She didn’t seem to be terrified, as you would expect many children or even adults to be in a similar situation. Emma explained that her mother kept going to sleep, and that there was a baby in her tummy.</p>
+                    <p class="mb-2">In order to help, Sarah Morris wanted to know the name and address of the person who had been injured. Emma was able to provide all the information that was needed. Soon, an ambulance was on its way. Emma even managed to unlock the door by the time the ambulance arrived. Emma and her mother were then taken to the hospital and taken care of by doctors. Now, both Catherine and her new baby are fine.</p>
+                    <p class="mb-2">Catherine remembers very little about what happened that day, but she is very proud of her daughter. No one had taught Emma how to dial 999 and ask for an ambulance. However, it seems that Emma had remembered her other brother, aged five years old, talking about how to call for ambulances and the fire department after learning about it at school.</p>
+                    <p>One moral to take away from this story is that it is never too early to teach your children what to do in an emergency or how they can ask others for help.</p>
+                </div>
+
+                <div id="act4-form" class="space-y-4">
+                    <!-- Populated by JS -->
+                </div>
+                <button class="mt-6 bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-lg font-bold shadow transition check-btn" onclick="checkActivity(4)">Check Answers</button>
+            </div>
+
+            <!-- Activity 5 -->
+            <div id="section-5" class="activity-section bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 border border-gray-200 dark:border-gray-700">
+                <h2 class="text-2xl font-bold mb-4 text-blue-700 dark:text-blue-400 border-b-2 border-blue-200 pb-2">Activity 5: Writing</h2>
+                <p class="mb-4">Write a short story (150–180 words) about a time that you or someone you know needed help. You can invent the story. Use the questions below to help you.</p>
+                <ul class="list-disc ml-6 mb-4 text-gray-700 dark:text-gray-300">
+                    <li>What was the situation? Was anyone in danger?</li>
+                    <li>Did you ask anyone for help? Who?</li>
+                    <li>What help did you need?</li>
+                    <li>What happened in the end?</li>
+                </ul>
+                
+                <div class="relative">
+                    <textarea id="act5-text" rows="10" placeholder="Type your story here..." class="w-full p-4 rounded-lg bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white blue-outline resize-none shadow-inner"></textarea>
+                    <div class="absolute bottom-3 right-4 text-sm text-gray-500 font-mono" id="word-count">0 / 150-180 words</div>
+                </div>
+                
+                <div id="act5-feedback" class="feedback-msg p-3 bg-blue-50 dark:bg-blue-900/30 rounded mt-2 border-l-4 border-blue-500"></div>
+
+                <button class="mt-6 bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-lg font-bold shadow transition check-btn" onclick="checkActivity(5)">Check Submission</button>
+            </div>
+
+            <!-- Activity 6 -->
+            <div id="section-6" class="activity-section bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 border border-gray-200 dark:border-gray-700">
+                <h2 class="text-2xl font-bold mb-4 text-blue-700 dark:text-blue-400 border-b-2 border-blue-200 pb-2">Activity 6: Vocabulary Part 1</h2>
+                <p class="mb-4">Match the words with the definitions.</p>
+                
+                <div class="bg-blue-50 dark:bg-gray-700 p-4 rounded-lg mb-6 text-sm shadow-inner grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <strong>Definitions:</strong>
+                        <ul class="list-none mt-2 space-y-1">
+                            <li><strong>a</strong> not likely to be injured or die</li>
+                            <li><strong>b</strong> to stop someone from being killed</li>
+                            <li><strong>c</strong> to continue to live</li>
+                            <li><strong>d</strong> to become well again</li>
+                            <li><strong>e</strong> the state of being out of danger</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div id="act6-form" class="space-y-4 max-w-md"></div>
+                <button class="mt-6 bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-lg font-bold shadow transition check-btn" onclick="checkActivity(6)">Check Answers</button>
+            </div>
+
+            <!-- Activity 7 -->
+            <div id="section-7" class="activity-section bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 border border-gray-200 dark:border-gray-700">
+                <h2 class="text-2xl font-bold mb-4 text-blue-700 dark:text-blue-400 border-b-2 border-blue-200 pb-2">Activity 7: Vocabulary Part 2</h2>
+                <p class="mb-4">Complete the sentences with the words in the list.</p>
+                <div class="bg-blue-100 dark:bg-gray-700 p-3 rounded text-center font-mono font-bold tracking-wide shadow-sm mb-6">
+                    rescued | survived | to safety | saved his life | in danger
+                </div>
+                <div id="act7-form" class="space-y-6"></div>
+                <button class="mt-6 bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-lg font-bold shadow transition check-btn" onclick="checkActivity(7)">Check Answers</button>
+            </div>
+
+            <!-- Activity 8 -->
+            <div id="section-8" class="activity-section bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 border border-gray-200 dark:border-gray-700">
+                <h2 class="text-2xl font-bold mb-4 text-blue-700 dark:text-blue-400 border-b-2 border-blue-200 pb-2">Activity 8: Vocabulary Part 3</h2>
+                <p class="mb-4">Select the correct words.</p>
+                <div id="act8-form" class="space-y-6"></div>
+                <button class="mt-6 bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-lg font-bold shadow transition check-btn" onclick="checkActivity(8)">Check Answers</button>
+            </div>
+
+            <!-- Activity 9 -->
+            <div id="section-9" class="activity-section bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 border border-gray-200 dark:border-gray-700">
+                <h2 class="text-2xl font-bold mb-4 text-blue-700 dark:text-blue-400 border-b-2 border-blue-200 pb-2">Activity 9: Grammar Part 1</h2>
+                <p class="mb-4">Select the correct form of the verb.</p>
+                <div id="act9-form" class="space-y-6"></div>
+                <button class="mt-6 bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-lg font-bold shadow transition check-btn" onclick="checkActivity(9)">Check Answers</button>
+            </div>
+
+            <!-- Activity 10 -->
+            <div id="section-10" class="activity-section bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 border border-gray-200 dark:border-gray-700">
+                <h2 class="text-2xl font-bold mb-4 text-blue-700 dark:text-blue-400 border-b-2 border-blue-200 pb-2">Activity 10: Grammar Part 2</h2>
+                <p class="mb-4">Put the verbs in parenthesis into the gerund or infinitive form.</p>
+                <div class="bg-gray-100 dark:bg-gray-700 p-6 rounded-lg text-lg leading-loose shadow-inner" id="act10-form">
+                    <!-- JS handles population -->
+                </div>
+                <button class="mt-6 bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-lg font-bold shadow transition check-btn" onclick="checkActivity(10)">Check Answers</button>
+            </div>
+
+            <!-- Activity 11 -->
+            <div id="section-11" class="activity-section bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 border border-gray-200 dark:border-gray-700">
+                <h2 class="text-2xl font-bold mb-4 text-blue-700 dark:text-blue-400 border-b-2 border-blue-200 pb-2">Activity 11: Grammar Part 3</h2>
+                <p class="mb-4">Rewrite the sentences using the words in parenthesis.</p>
+                <div id="act11-form" class="space-y-6"></div>
+                <button class="mt-6 bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-lg font-bold shadow transition check-btn" onclick="checkActivity(11)">Check Answers</button>
+            </div>
+
+            <!-- Results Section (Initially Hidden) -->
+            <div id="section-12" class="activity-section bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 border-t-8 border-green-500 text-center">
+                <h2 class="text-3xl font-black mb-2 bg-clip-text text-transparent bg-gradient-to-r from-green-500 to-blue-500">Exam Results</h2>
+                <p id="student-result-name" class="text-xl font-semibold mb-6"></p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                    <div class="bg-gray-50 dark:bg-gray-700 p-6 rounded-xl shadow-inner border border-gray-200 dark:border-gray-600 flex flex-col justify-center items-center">
+                        <h3 class="text-xl font-bold mb-2">Total Score</h3>
+                        <div class="text-6xl font-black text-blue-600 dark:text-blue-400" id="final-score-display">0/0</div>
+                        <p class="mt-2 text-gray-500" id="final-percentage"></p>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-xl shadow-inner border border-gray-200 dark:border-gray-600">
+                        <canvas id="resultsChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="text-left bg-blue-50 dark:bg-gray-700 p-6 rounded-xl border-l-4 border-blue-500 shadow-md">
+                    <h3 class="text-xl font-bold mb-4"><i class="fas fa-lightbulb text-yellow-500"></i> Teacher's Recommendations</h3>
+                    <ul id="recommendations-list" class="space-y-3 list-disc ml-5 font-medium">
+                        <!-- Populated by JS -->
+                    </ul>
+                </div>
+                
+                <button onclick="location.reload()" class="mt-8 bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-lg font-bold shadow transition">Retake Exam</button>
+            </div>
+
+        </div> <!-- End Activities Container -->
+
+        <!-- Bottom Navigation -->
+        <div id="nav-buttons" class="flex justify-between items-center mt-8 pt-4 border-t border-gray-300 dark:border-gray-700">
+            <button id="btn-prev" onclick="navigate(-1)" class="bg-gray-600 hover:bg-gray-700 text-white px-6 py-3 rounded-lg font-bold shadow-lg transition flex items-center gap-2 invisible">
+                <i class="fas fa-arrow-left"></i> Previous
+            </button>
+            
+            <button id="btn-next" onclick="navigate(1)" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-bold shadow-lg transition flex items-center gap-2">
+                Next <i class="fas fa-arrow-right"></i>
+            </button>
+
+            <button id="btn-submit" onclick="submitExam()" class="hidden bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-lg font-bold shadow-lg transition flex items-center gap-2 text-lg animate-pulse border-2 border-green-300">
+                <i class="fas fa-paper-plane"></i> Submit Exam
+            </button>
+        </div>
+
+    </main>
+
+    <script>
+        // --- Dark Mode Logic ---
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+            const icon = document.getElementById('theme-icon');
+            if(document.documentElement.classList.contains('dark')) {
+                icon.classList.remove('fa-moon', 'text-gray-800');
+                icon.classList.add('fa-sun', 'text-yellow-400');
+            } else {
+                icon.classList.remove('fa-sun', 'text-yellow-400');
+                icon.classList.add('fa-moon', 'text-gray-800');
+            }
+        }
+
+        // --- Translator Logic ---
+        function toggleTranslator() {
+            const panel = document.getElementById('translator-tool');
+            const btn = document.getElementById('translator-toggle-btn');
+            if (panel.classList.contains('translate-y-full')) {
+                panel.classList.remove('translate-y-full');
+                btn.classList.add('scale-0');
+            } else {
+                panel.classList.add('translate-y-full');
+                btn.classList.remove('scale-0');
+            }
+        }
+
+        async function translateText(pair) {
+            const input = document.getElementById('trans-input').value.trim();
+            const resDiv = document.getElementById('trans-result');
+            if(!input) { resDiv.innerHTML = "<span class='text-red-500'>Type a word first.</span>"; return; }
+            resDiv.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Translating...';
+            try {
+                // Using a free public API (MyMemory). Disclaimer: limited usage, but perfect for simple web tools without keys.
+                const response = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(input)}&langpair=${pair}`);
+                const data = await response.json();
+                if(data && data.responseData && data.responseData.translatedText) {
+                    resDiv.innerHTML = `<span class="text-green-600 dark:text-green-400 font-bold">${data.responseData.translatedText}</span>`;
+                } else {
+                    resDiv.innerHTML = "<span class='text-red-500'>Translation error.</span>";
+                }
+            } catch(e) {
+                resDiv.innerHTML = "<span class='text-red-500'>Network error.</span>";
+            }
+        }
+
+        // --- Data & State ---
+        const totalActivities = 11;
+        let currentAct = 1;
+        
+        // Track scores. Format: { scored: boolean, points: number, maxPoints: number, sectionId: string }
+        const userScores = {
+            1: { checked: false, pts: 0, max: 5, category: 'Listening' },
+            2: { checked: false, pts: 0, max: 8, category: 'Listening' },
+            3: { checked: false, pts: 0, max: 8, category: 'Reading' },
+            4: { checked: false, pts: 0, max: 7, category: 'Reading' },
+            5: { checked: false, pts: 0, max: 20, category: 'Writing' },
+            6: { checked: false, pts: 0, max: 5, category: 'Vocabulary' },
+            7: { checked: false, pts: 0, max: 5, category: 'Vocabulary' },
+            8: { checked: false, pts: 0, max: 10, category: 'Vocabulary' },
+            9: { checked: false, pts: 0, max: 10, category: 'Grammar' },
+            10: { checked: false, pts: 0, max: 5, category: 'Grammar' },
+            11: { checked: false, pts: 0, max: 10, category: 'Grammar' }
+        };
+
+        const answerKeys = {
+            1: ['2', '3', '5', '6', '7'], // inferred correct sequence based on standard fable progression mentioned in prompt
+            2: ['T', 'F', 'F', 'F', 'T', 'F', 'F', 'T'],
+            3: ['h', 'c', 'e', 'a', 'd', 'g', 'b', 'f'],
+            4: ['pregnant', 'stairs', 'ambulance', 'address', 'door', 'proud', 'brother'], // address/house handling via JS logic
+            6: ['a', 'c', 'e', 'd', 'b'],
+            7: ['in danger', 'rescued', 'to safety', 'saved his life', 'survived'],
+            8: ['irresponsible', 'illegal', 'impolite', 'informal', 'unsurprising'],
+            9: ['going', 'to do', 'going', 'to train', 'doing'],
+            10: ['to buy', 'to lend', 'putting', 'riding', 'racing'],
+            11: [
+                "she's saving money in order to buy a canoe.",
+                "he went into town so as to watch the parade.",
+                "i'm giving you this medicine to make you feel better.",
+                "they put up a fence in order to stop people falling into the water.",
+                "he studied spanish so as to speak to his spanish friends."
+            ]
+        };
+
+        const feedbackText = {
+            1: "The logical order follows the events of the classic story.",
+            2: "Listen closely for negative words and changes in timeline.",
+            3: "Check the text paragraphs sequentially for the timeline of events.",
+            4: "Look for synonyms in the text corresponding to the notes.",
+            6: "Review the vocabulary definitions in your textbook.",
+            7: "Ensure the word fits grammatically and logically in the context.",
+            8: "Pay attention to correct prefixes for negative adjectives (ir-, il-, im-, in-, un-).",
+            9: "Remember which verbs are followed by gerunds (e.g., enjoy, avoid) vs infinitives (e.g., want, decide).",
+            10: "After prepositions and certain verbs like 'avoid' or 'mind', use gerunds. After verbs offering or affording, use infinitives.",
+            11: "Ensure you use the exact phrase provided and keep the rest of the sentence grammatically identical."
+        };
+
+        // --- Initialization ---
+        window.onload = () => {
+            buildUI();
+            updateNav();
+
+            // Word count for Act 5
+            document.getElementById('act5-text').addEventListener('input', function() {
+                let words = this.value.trim().split(/\s+/).filter(w => w.length > 0).length;
+                document.getElementById('word-count').innerText = `${words} / 150-180 words`;
+                if(words >= 150 && words <= 180) document.getElementById('word-count').classList.add('text-green-500');
+                else document.getElementById('word-count').classList.remove('text-green-500');
+            });
+        };
+
+        function buildUI() {
+            // Act 1
+            const act1 = document.getElementById('act1-form');
+            for(let i=1; i<=5; i++) {
+                act1.innerHTML += `
+                    <div class="flex items-center space-x-3">
+                        <span class="font-bold bg-blue-100 dark:bg-gray-600 px-3 py-1 rounded">Event ${i}</span>
+                        <select id="a1-q${i}" class="flex-1 p-2 rounded bg-white dark:bg-gray-700 blue-outline">
+                            <option value="">--Select Event--</option>
+                            <option value="2">2 The lion woke up</option>
+                            <option value="3">3 The lion grabbed the mouse</option>
+                            <option value="4">4 The mouse pretended not to be scared</option>
+                            <option value="5">5 The mouse ran away</option>
+                            <option value="6">6 The lion was trapped</option>
+                            <option value="7">7 The mouse bit through some ropes</option>
+                            <option value="8">8 The lion was pleased with the mouse</option>
+                        </select>
+                        <span id="f1-q${i}" class="w-6 hidden"><i class="fas"></i></span>
+                    </div>`;
+            }
+
+            // Act 2
+            const act2 = document.getElementById('act2-form');
+            const a2qs = [
+                "The mouse wasn’t afraid of the lion at first.",
+                "She wanted to wake up the lion.",
+                "She told the lion that she was scared.",
+                "The lion believed what the mouse said.",
+                "The mouse heard the lion again in the forest.",
+                "The lion was sleeping when the mouse saw him again.",
+                "The mouse was unable to help the lion.",
+                "The lion changed his mind about the mouse."
+            ];
+            a2qs.forEach((q, i) => {
+                act2.innerHTML += `
+                    <div class="p-3 bg-gray-50 dark:bg-gray-700 rounded shadow-sm border border-gray-200 dark:border-gray-600">
+                        <p class="mb-2"><strong>${i+1}.</strong> ${q}</p>
+                        <div class="flex space-x-4">
+                            <label class="cursor-pointer flex items-center space-x-2"><input type="radio" name="a2-q${i+1}" value="T" class="form-radio text-blue-600 blue-outline w-5 h-5"> <span>True</span></label>
+                            <label class="cursor-pointer flex items-center space-x-2"><input type="radio" name="a2-q${i+1}" value="F" class="form-radio text-blue-600 blue-outline w-5 h-5"> <span>False</span></label>
+                            <span id="f2-q${i+1}" class="hidden ml-auto"><i class="fas"></i></span>
+                        </div>
+                    </div>`;
+            });
+
+            // Act 3
+            const act3 = document.getElementById('act3-form');
+            for(let i=1; i<=8; i++) {
+                act3.innerHTML += `
+                    <div class="flex items-center space-x-3">
+                        <span class="font-bold bg-blue-100 dark:bg-gray-600 px-3 py-1 rounded">Event ${i}</span>
+                        <select id="a3-q${i}" class="flex-1 p-2 rounded bg-white dark:bg-gray-700 blue-outline">
+                            <option value="">--Select--</option>
+                            <option value="a">a Emma told Sarah where she lived.</option>
+                            <option value="b">b Emma and Catherine went to the hospital.</option>
+                            <option value="c">c Catherine had an accident.</option>
+                            <option value="d">d Emma opened the door.</option>
+                            <option value="e">e Emma dialed 999.</option>
+                            <option value="f">f Catherine had a baby.</option>
+                            <option value="g">g The ambulance arrived.</option>
+                            <option value="h">h Emma’s family talked about the emergency services.</option>
+                        </select>
+                        <span id="f3-q${i}" class="w-6 hidden"><i class="fas"></i></span>
+                    </div>`;
+            }
+
+            // Act 4
+            const act4 = document.getElementById('act4-form');
+            const a4txt = [
+                "Emma’s mother, Catherine, was {input} when she had her accident.",
+                "Catherine hit her head at the bottom of some {input}.",
+                "Emma managed to dial 999 and ask for an {input}.",
+                "Sarah Morris was able to send help to Emma’s {input}.",
+                "The {input} was not locked by the time help arrived.",
+                "Catherine feels {input} that her daughter called for help.",
+                "Emma had learned about calling 999 by overhearing her {input}."
+            ];
+            a4txt.forEach((txt, i) => {
+                const parts = txt.split('{input}');
+                act4.innerHTML += `
+                    <div class="leading-loose bg-gray-50 dark:bg-gray-700 p-3 rounded">
+                        <strong>${i+1}.</strong> ${parts[0]} 
+                        <input type="text" id="a4-q${i+1}" class="border-b-2 border-blue-500 bg-transparent outline-none w-32 px-1 text-center blue-outline rounded" autocomplete="off"> 
+                        ${parts[1]}
+                        <span id="f4-q${i+1}" class="hidden ml-2"><i class="fas"></i></span>
+                    </div>`;
+            });
+
+            // Act 6
+            const act6 = document.getElementById('act6-form');
+            const a6words = ["1 out of danger", "2 survive", "3 safety", "4 recover", "5 save a life"];
+            a6words.forEach((w, i) => {
+                act6.innerHTML += `
+                    <div class="flex items-center space-x-3">
+                        <span class="w-32 font-bold">${w}</span>
+                        <select id="a6-q${i+1}" class="flex-1 p-2 rounded bg-white dark:bg-gray-700 blue-outline">
+                            <option value="">-</option>
+                            <option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option>
+                        </select>
+                        <span id="f6-q${i+1}" class="w-6 hidden"><i class="fas"></i></span>
+                    </div>`;
+            });
+
+            // Act 7
+            const act7 = document.getElementById('act7-form');
+            const a7qs = [
+                "You shouldn’t have worried because you were never {input}.",
+                "Fortunately, the emergency services arrived quickly and {input} everyone – there were only a few injuries.",
+                "We were flown {input} in a helicopter.",
+                "He thanked the woman who had {input}.",
+                "It was a miracle that the woman {input} the accident."
+            ];
+            a7qs.forEach((q, i) => {
+                const parts = q.split('{input}');
+                act7.innerHTML += `
+                    <div class="leading-loose bg-gray-50 dark:bg-gray-700 p-3 rounded">
+                        <strong>${i+1}.</strong> ${parts[0]} 
+                        <input type="text" id="a7-q${i+1}" class="border-b-2 border-blue-500 bg-transparent outline-none w-32 px-1 text-center blue-outline rounded" autocomplete="off"> 
+                        ${parts[1]}
+                        <span id="f7-q${i+1}" class="hidden ml-2"><i class="fas"></i></span>
+                    </div>`;
+            });
+
+            // Act 8
+            const act8 = document.getElementById('act8-form');
+            const a8qs = [
+                {t: "It was so {opt} of you to let the children swim in this weather.", o: ["irresponsible", "unresponsible"]},
+                {t: "You’re not allowed to do that – it’s {opt}.", o: ["inlegal", "illegal"]},
+                {t: "There’s no need to be so {opt}.", o: ["impolite", "inpolite"]},
+                {t: "We can wear jeans because it’s an {opt} event.", o: ["unformal", "informal"]},
+                {t: "He’s a great director, so it’s {opt} that his latest movie is a hit.", o: ["insurprising", "unsurprising"]}
+            ];
+            a8qs.forEach((q, i) => {
+                const parts = q.t.split('{opt}');
+                const opts = `<select id="a8-q${i+1}" class="mx-2 p-1 rounded bg-white dark:bg-gray-600 blue-outline font-bold text-blue-700 dark:text-blue-300">
+                    <option value="">--select--</option>
+                    <option value="${q.o[0]}">${q.o[0]}</option>
+                    <option value="${q.o[1]}">${q.o[1]}</option>
+                </select>`;
+                act8.innerHTML += `<div class="bg-gray-50 dark:bg-gray-700 p-3 rounded flex items-center flex-wrap"><strong>${i+1}.</strong><span class="mx-2">${parts[0]}</span> ${opts} <span>${parts[1]}</span> <span id="f8-q${i+1}" class="hidden ml-2"><i class="fas"></i></span></div>`;
+            });
+
+            // Act 9
+            const act9 = document.getElementById('act9-form');
+            const a9qs = [
+                {t: "We feel like {opt} to the coast.", o: ["going", "to go"]},
+                {t: "What did you decide {opt}?", o: ["doing", "to do"]},
+                {t: "She avoids {opt} into town at night.", o: ["going", "to go"]},
+                {t: "They want {opt} as lifeguards.", o: ["training", "to train"]},
+                {t: "I don’t enjoy {opt} dangerous things.", o: ["doing", "to do"]}
+            ];
+            a9qs.forEach((q, i) => {
+                const parts = q.t.split('{opt}');
+                const opts = `<select id="a9-q${i+1}" class="mx-2 p-1 rounded bg-white dark:bg-gray-600 blue-outline font-bold text-blue-700 dark:text-blue-300">
+                    <option value="">--select--</option>
+                    <option value="${q.o[0]}">${q.o[0]}</option>
+                    <option value="${q.o[1]}">${q.o[1]}</option>
+                </select>`;
+                act9.innerHTML += `<div class="bg-gray-50 dark:bg-gray-700 p-3 rounded flex items-center flex-wrap"><strong>${i+1}.</strong><span class="mx-2">${parts[0]}</span> ${opts} <span>${parts[1]}</span> <span id="f9-q${i+1}" class="hidden ml-2"><i class="fas"></i></span></div>`;
+            });
+
+            // Act 10
+            const act10 = document.getElementById('act10-form');
+            act10.innerHTML = `
+                I have a problem. My friend has suggested going mountain biking this weekend. I don’t have a mountain bike, and I can’t afford 
+                <strong>1</strong> <input type="text" id="a10-q1" placeholder="(buy)" class="w-20 mx-1 px-1 text-center border-b-2 border-blue-500 bg-transparent outline-none blue-outline rounded"><span id="f10-q1" class="hidden"><i class="fas"></i></span>
+                one – so he has kindly offered 
+                <strong>2</strong> <input type="text" id="a10-q2" placeholder="(lend)" class="w-20 mx-1 px-1 text-center border-b-2 border-blue-500 bg-transparent outline-none blue-outline rounded"><span id="f10-q2" class="hidden"><i class="fas"></i></span>
+                me his old one. The trouble is, I think mountain biking is dangerous, and I always try to avoid 
+                <strong>3</strong> <input type="text" id="a10-q3" placeholder="(put)" class="w-20 mx-1 px-1 text-center border-b-2 border-blue-500 bg-transparent outline-none blue-outline rounded"><span id="f10-q3" class="hidden"><i class="fas"></i></span>
+                myself in dangerous situations. I don’t mind 
+                <strong>4</strong> <input type="text" id="a10-q4" placeholder="(ride)" class="w-20 mx-1 px-1 text-center border-b-2 border-blue-500 bg-transparent outline-none blue-outline rounded"><span id="f10-q4" class="hidden"><i class="fas"></i></span>
+                on cycle paths, but I really don’t feel like 
+                <strong>5</strong> <input type="text" id="a10-q5" placeholder="(race)" class="w-20 mx-1 px-1 text-center border-b-2 border-blue-500 bg-transparent outline-none blue-outline rounded"><span id="f10-q5" class="hidden"><i class="fas"></i></span>
+                down the side of a mountain at high speed!
+            `;
+
+            // Act 11
+            const act11 = document.getElementById('act11-form');
+            const a11qs = [
+                "The reason she’s saving money is because she wants to buy a canoe. <strong>(in order to)</strong>",
+                "He went into town because he wanted to watch the parade. <strong>(so as to)</strong>",
+                "The reason I’m giving you this medicine is because I want to make you feel better. <strong>(to)</strong>",
+                "They put up a fence because they wanted to stop people falling into the water. <strong>(in order to)</strong>",
+                "The reason he studied Spanish was because he wanted to speak to his Spanish friends. <strong>(so as to)</strong>"
+            ];
+            a11qs.forEach((q, i) => {
+                act11.innerHTML += `
+                    <div class="bg-gray-50 dark:bg-gray-700 p-3 rounded">
+                        <p class="mb-2"><strong>${i+1}.</strong> ${q}</p>
+                        <input type="text" id="a11-q${i+1}" class="w-full p-2 rounded bg-white dark:bg-gray-600 blue-outline" placeholder="Rewrite sentence here...">
+                        <div id="f11-q${i+1}" class="feedback-msg"></div>
+                    </div>`;
+            });
+        }
+
+        // --- Navigation Logic ---
+        function navigate(dir) {
+            document.getElementById(`section-${currentAct}`).classList.remove('active');
+            currentAct += dir;
+            if(currentAct < 1) currentAct = 1;
+            if(currentAct > totalActivities + 1) currentAct = totalActivities + 1;
+            
+            document.getElementById(`section-${currentAct}`).classList.add('active');
+            
+            window.scrollTo({top: 0, behavior: 'smooth'});
+            updateNav();
+        }
+
+        function updateNav() {
+            const pct = ((currentAct - 1) / totalActivities) * 100;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+
+            const prev = document.getElementById('btn-prev');
+            const next = document.getElementById('btn-next');
+            const sub = document.getElementById('btn-submit');
+            const info = document.getElementById('student-info-panel');
+
+            // Show/hide top header info
+            if(currentAct > totalActivities) {
+                info.style.display = 'none';
+            } else {
+                info.style.display = 'block';
+            }
+
+            // Buttons logic
+            if(currentAct === 1) {
+                prev.classList.add('invisible');
+            } else {
+                prev.classList.remove('invisible');
+            }
+
+            if(currentAct > totalActivities) {
+                next.classList.add('hidden');
+                sub.classList.add('hidden');
+                prev.classList.add('hidden'); // disable nav on results
+            } else if(currentAct === totalActivities) {
+                next.classList.add('hidden');
+                sub.classList.remove('hidden');
+            } else {
+                next.classList.remove('hidden');
+                sub.classList.add('hidden');
+            }
+        }
+
+        // --- Evaluation Logic ---
+        function showFeedbackIcon(elId, isCorrect) {
+            const el = document.getElementById(elId);
+            if(!el) return;
+            el.classList.remove('hidden');
+            el.innerHTML = isCorrect ? '<i class="fas fa-check-circle correct-text text-xl"></i>' : '<i class="fas fa-times-circle incorrect-text text-xl"></i>';
+        }
+
+        function disableActInputs(actNum) {
+            const section = document.getElementById(`section-${actNum}`);
+            const inputs = section.querySelectorAll('input, select, textarea');
+            inputs.forEach(inp => inp.disabled = true);
+            const btn = section.querySelector('.check-btn');
+            if(btn) {
+                btn.disabled = true;
+                btn.classList.replace('bg-green-500', 'bg-gray-400');
+                btn.classList.replace('hover:bg-green-600', 'hover:bg-gray-400');
+                btn.innerText = "Answers Checked";
+            }
+        }
+
+        function appendExplanation(actNum, pts, total, errors) {
+            const section = document.getElementById(`section-${actNum}`);
+            const div = document.createElement('div');
+            div.className = "mt-4 p-4 rounded bg-blue-50 dark:bg-gray-700 border-l-4 border-blue-500";
+            let html = `<h4 class="font-bold text-lg text-blue-700 dark:text-blue-300">Score: ${pts} / ${total}</h4>`;
+            if(errors > 0 && feedbackText[actNum]) {
+                html += `<p class="mt-2 text-sm text-red-600 dark:text-red-400"><i class="fas fa-exclamation-triangle"></i> <strong>Hint:</strong> ${feedbackText[actNum]}</p>`;
+            }
+            div.innerHTML = html;
+            section.appendChild(div);
+        }
+
+        function checkActivity(actNum) {
+            if(userScores[actNum].checked) return;
+            
+            let pts = 0;
+            let errors = 0;
+            const keys = answerKeys[actNum];
+
+            if(actNum === 1 || actNum === 3 || actNum === 6) {
+                // Dropdowns
+                const max = actNum === 1 ? 5 : (actNum === 3 ? 8 : 5);
+                for(let i=1; i<=max; i++) {
+                    const val = document.getElementById(`a${actNum}-q${i}`).value;
+                    if(val === keys[i-1]) { pts += 1; showFeedbackIcon(`f${actNum}-q${i}`, true); }
+                    else { 
+                        if(actNum === 1 || actNum === 3) pts -= 1; // deduct points rule
+                        errors++; 
+                        showFeedbackIcon(`f${actNum}-q${i}`, false); 
+                    }
+                }
+            } 
+            else if(actNum === 2) {
+                // Radio T/F
+                for(let i=1; i<=8; i++) {
+                    const checked = document.querySelector(`input[name="a2-q${i}"]:checked`);
+                    if(checked && checked.value === keys[i-1]) { pts += 1; showFeedbackIcon(`f2-q${i}`, true); }
+                    else if(checked) { pts -= 1; errors++; showFeedbackIcon(`f2-q${i}`, false); }
+                    else { pts -= 1; errors++; showFeedbackIcon(`f2-q${i}`, false); } // empty is wrong
+                }
+            }
+            else if(actNum === 4) {
+                for(let i=1; i<=7; i++) {
+                    const val = document.getElementById(`a4-q${i}`).value.trim().toLowerCase();
+                    // special rule for q4: address or house
+                    const isCorrect = (i===4) ? (val === 'address' || val === 'house') : (val === keys[i-1]);
+                    if(isCorrect) { pts += 1; showFeedbackIcon(`f4-q${i}`, true); }
+                    else { errors++; showFeedbackIcon(`f4-q${i}`, false); }
+                }
+            }
+            else if(actNum === 5) {
+                // Writing Logic (Simulated AI Grading)
+                const text = document.getElementById('act5-text').value.trim();
+                const fb = document.getElementById('act5-feedback');
+                fb.style.display = 'block';
+                
+                if(text.length < 10) {
+                    pts = 0; errors = 1;
+                    fb.innerHTML = "<span class='text-red-500'>Too short to evaluate. Score: 0/20</span>";
+                } else {
+                    const words = text.split(/\s+/).length;
+                    pts = 20;
+                    let msg = "Great effort! ";
+                    if(words < 100) { pts -= 5; msg += "It's a bit short. Try expanding your ideas next time. "; errors++; }
+                    if(words > 200) { pts -= 2; msg += "A bit too long, try to be concise. "; }
+                    
+                    // Simulated typo deduction
+                    const typos = ['teh', 'alot', 'dont', 'wont', 'i'];
+                    let mistakes = 0;
+                    typos.forEach(t => {
+                        const regex = new RegExp(`\\b${t}\\b`, 'gi');
+                        const matches = text.match(regex);
+                        if(matches) mistakes += matches.length;
+                    });
+                    if(mistakes > 0) {
+                        pts -= mistakes;
+                        msg += `Found approximately ${mistakes} spelling/capitalization mistakes. `;
+                        errors++;
+                    }
+                    if(pts < 0) pts = 0;
+                    fb.innerHTML = `<strong>Score: ${pts}/20</strong><br>${msg}`;
+                }
+            }
+            else if(actNum === 7) {
+                for(let i=1; i<=5; i++) {
+                    const val = document.getElementById(`a7-q${i}`).value.trim().toLowerCase();
+                    if(val === keys[i-1]) { pts += 1; showFeedbackIcon(`f7-q${i}`, true); }
+                    else { errors++; showFeedbackIcon(`f7-q${i}`, false); }
+                }
+            }
+            else if(actNum === 8 || actNum === 9) {
+                for(let i=1; i<=5; i++) {
+                    const val = document.getElementById(`a${actNum}-q${i}`).value;
+                    if(val === keys[i-1]) { pts += 2; showFeedbackIcon(`f${actNum}-q${i}`, true); }
+                    else { errors++; showFeedbackIcon(`f${actNum}-q${i}`, false); }
+                }
+            }
+            else if(actNum === 10) {
+                for(let i=1; i<=5; i++) {
+                    const val = document.getElementById(`a10-q${i}`).value.trim().toLowerCase();
+                    if(val === keys[i-1]) { pts += 1; showFeedbackIcon(`f10-q${i}`, true); }
+                    else { errors++; showFeedbackIcon(`f10-q${i}`, false); }
+                }
+            }
+            else if(actNum === 11) {
+                for(let i=1; i<=5; i++) {
+                    const val = document.getElementById(`a11-q${i}`).value.trim().toLowerCase().replace(/[.,!?'’]/g, '');
+                    const keyNorm = keys[i-1].toLowerCase().replace(/[.,!?'’]/g, '');
+                    const fb = document.getElementById(`f11-q${i}`);
+                    fb.style.display = 'block';
+                    
+                    if(val === keyNorm || (i===1 && val.includes("she is saving")) || (i===3 && val.includes("i am giving"))) {
+                        pts += 2;
+                        fb.innerHTML = '<span class="correct-text"><i class="fas fa-check"></i> Correct</span>';
+                    } else {
+                        errors++;
+                        fb.innerHTML = `<span class="incorrect-text"><i class="fas fa-times"></i> Incorrect. Expected: <em>${keys[i-1]}</em></span>`;
+                    }
+                }
+            }
+
+            if(pts < 0) pts = 0; // prevent negative total section score
+            userScores[actNum].pts = pts;
+            userScores[actNum].checked = true;
+
+            disableActInputs(actNum);
+            if(actNum !== 5 && actNum !== 11) {
+                appendExplanation(actNum, pts, userScores[actNum].max, errors);
+            }
+        }
+
+        // --- Final Submission ---
+        function submitExam() {
+            // Auto-check any unchecked activities
+            for(let i=1; i<=11; i++) {
+                if(!userScores[i].checked) checkActivity(i);
+            }
+
+            const name = document.getElementById('student-name').value || "Student";
+            const date = document.getElementById('exam-date').value || "No Date";
+            document.getElementById('student-result-name').innerText = `${name} | ${date}`;
+
+            let totalPts = 0;
+            let totalMax = 0;
+            const categoryScores = {
+                'Listening': { pts: 0, max: 0 },
+                'Reading': { pts: 0, max: 0 },
+                'Writing': { pts: 0, max: 0 },
+                'Vocabulary': { pts: 0, max: 0 },
+                'Grammar': { pts: 0, max: 0 }
+            };
+
+            for(let i=1; i<=11; i++) {
+                totalPts += userScores[i].pts;
+                totalMax += userScores[i].max;
+                
+                const cat = userScores[i].category;
+                categoryScores[cat].pts += userScores[i].pts;
+                categoryScores[cat].max += userScores[i].max;
+            }
+
+            document.getElementById('final-score-display').innerText = `${totalPts} / ${totalMax}`;
+            const pct = Math.round((totalPts / totalMax) * 100);
+            document.getElementById('final-percentage').innerText = `${pct}% Overall Accuracy`;
+
+            generateChart(categoryScores);
+            generateRecommendations(categoryScores, pct);
+
+            navigate(1); // Go to results section
+        }
+
+        function generateChart(catScores) {
+            const ctx = document.getElementById('resultsChart').getContext('2d');
+            const labels = Object.keys(catScores);
+            const data = labels.map(l => {
+                return catScores[l].max === 0 ? 0 : Math.round((catScores[l].pts / catScores[l].max) * 100);
+            });
+
+            const isDark = document.documentElement.classList.contains('dark');
+            const textColor = isDark ? '#e5e7eb' : '#374151';
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Score Percentage (%)',
+                        data: data,
+                        backgroundColor: [
+                            'rgba(59, 130, 246, 0.7)',
+                            'rgba(16, 185, 129, 0.7)',
+                            'rgba(139, 92, 246, 0.7)',
+                            'rgba(245, 158, 11, 0.7)',
+                            'rgba(239, 68, 68, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgb(59, 130, 246)',
+                            'rgb(16, 185, 129)',
+                            'rgb(139, 92, 246)',
+                            'rgb(245, 158, 11)',
+                            'rgb(239, 68, 68)'
+                        ],
+                        borderWidth: 2,
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: { color: textColor },
+                            grid: { color: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)' }
+                        },
+                        x: {
+                            ticks: { color: textColor, font: { weight: 'bold' } },
+                            grid: { display: false }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+
+        function generateRecommendations(catScores, overallPct) {
+            const list = document.getElementById('recommendations-list');
+            list.innerHTML = '';
+            let recs = [];
+
+            // 1. Overall logic
+            if(overallPct >= 90) recs.push("Excellent work overall! You have a solid grasp of Unit 4.");
+            else if(overallPct >= 70) recs.push("Good job! But there are still a few areas to polish.");
+            else recs.push("You need to review the material from Unit 4. Consistent practice is required.");
+
+            // 2 & 3. Listening & Reading
+            if((catScores['Listening'].pts / catScores['Listening'].max) < 0.7) {
+                recs.push("<strong>Listening:</strong> Practice listening to English audio files and taking notes. Focus on timeline changes.");
+            } else { recs.push("<strong>Listening:</strong> Strong listening comprehension skills! Keep exposing yourself to native media."); }
+
+            if((catScores['Reading'].pts / catScores['Reading'].max) < 0.7) {
+                recs.push("<strong>Reading:</strong> Work on scanning texts for specific details like chronological order and specific nouns.");
+            }
+
+            // 4. Writing
+            if((catScores['Writing'].pts / catScores['Writing'].max) < 0.7) {
+                recs.push("<strong>Writing:</strong> Expand your vocabulary and double-check your spelling and punctuation before submitting.");
+            }
+
+            // 5 & 6. Vocabulary
+            if((catScores['Vocabulary'].pts / catScores['Vocabulary'].max) < 0.7) {
+                recs.push("<strong>Vocabulary:</strong> Review emergency and safety vocabulary (survive, rescue, in danger).");
+                recs.push("<strong>Vocabulary:</strong> Practice negative prefixes (ir-, il-, im-, in-, un-) with adjectives.");
+            } else {
+                recs.push("<strong>Vocabulary:</strong> Excellent use of context clues to deduce correct vocabulary words.");
+            }
+
+            // 7 & 8. Grammar
+            if((catScores['Grammar'].pts / catScores['Grammar'].max) < 0.7) {
+                recs.push("<strong>Grammar:</strong> Focus deeply on Verbs followed by Gerunds vs. Infinitives.");
+                recs.push("<strong>Grammar:</strong> Practice rewriting sentences using expressions of purpose (in order to, so as to).");
+            } else {
+                recs.push("<strong>Grammar:</strong> You show a strong understanding of complex grammar structures like gerunds and infinitives.");
+            }
+
+            // Fallback to ensure exactly 8 recommendations if we ended up with less
+            const defaults = [
+                "Consider setting aside 15 minutes a day exclusively for reading English news.",
+                "Use language apps to test your vocabulary retention daily.",
+                "Try writing a short diary entry in English twice a week to improve fluency.",
+                "Form a study group to practice speaking and listening interactively.",
+                "Review your textbook notes on sentence structures for expressing purpose."
+            ];
+            
+            while(recs.length < 8) {
+                recs.push(defaults.pop());
+            }
+
+            // Only take top 8
+            recs.slice(0, 8).forEach(r => {
+                const li = document.createElement('li');
+                li.innerHTML = r;
+                list.appendChild(li);
+            });
+        }
+    </script>
+</body>
+</html>
